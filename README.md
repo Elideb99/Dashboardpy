@@ -371,7 +371,15 @@ options = all, 24h, 48h, 7gg, 14gg, 1mese
 ```
 
 
-## Avvio
+## Configurazione e avvio
+
+Dopo aver clonato il repository, crea la configurazione locale copiando il modello:
+
+```bash
+cp config.example.ini config.ini
+```
+
+Modifica `config.ini` inserendo solo endpoint e parametri a cui sei autorizzato ad accedere. Il file locale `config.ini` è escluso da Git e non deve essere pubblicato.
 
 Modalità normale (sorgente dati da `config.ini`):
 ```bash
