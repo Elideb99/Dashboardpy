@@ -44,7 +44,7 @@ def start_data_server(config: ConfigParser):
 
         print(f"Kafka server: {server}")
 
-        worker = KafkaWorker()
+        worker = KafkaWorker(server)
 
 
     elif data_source == "serenade":
