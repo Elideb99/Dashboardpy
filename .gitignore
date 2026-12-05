@@ -1,0 +1,17 @@
+# Local configuration and secrets
+config.ini
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Local runtime data
+test_data/kafka_recordings/
