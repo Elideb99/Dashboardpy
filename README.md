@@ -96,7 +96,7 @@ MAIN THREAD (Qt / GUI)
 └── Riceve segnali Qt (pyqtSignal) dagli altri thread — mai chiamate dirette
 
 DATA THREAD (QThread) — Kafka o Serenade, mai entrambi insieme
-├── KafkaWorker.run(): connessione a kafkacluster.int.ov.ingv.it:9095,
+├── KafkaWorker.run(): connessione a broker Kafka configurato localmente,
 │   ascolto bloccante su più topic, emette message_received / swarm_message_received
 │   oppure
 ├── SerenadeWorker.run(): event loop asyncio dedicato, polling periodico
@@ -202,7 +202,7 @@ Unico responsabile dello stato (`SystemStatus`: QUIETE / N.D. / NORMALE / ATTENZ
 
 ### `servers/`
 - **`thread.py`** è il modulo effettivamente usato da `main.py`: legge `config.ini` e crea il `QThread` + il worker giusto (`KafkaWorker` o `SerenadeWorker`), oltre a caricare i filtri mappa.
-- **`serverkafka/kafka.py`**: il `KafkaWorker` reale, basato sulla libreria interna INGV `ovsvmlib`; broker (`kafkacluster.int.ov.ingv.it:9095`) e topic sono definiti direttamente nel worker, non in `config.ini`.
+- **`serverkafka/kafka.py`**: il `KafkaWorker` reale, basato sulla libreria interna INGV `ovsvmlib`; broker configurato nel file `config.ini` e topic sono definiti direttamente nel worker, non in `config.ini`.
 - **`serenade/serenade.py`**: il `SerenadeWorker` reale, con un event loop `asyncio` dedicato dentro il thread Qt, polling via `httpx.AsyncClient`.
 - **`servermap/server.py`**: `http.server.SimpleHTTPRequestHandler` minimale, in un thread daemon, serve `map.html` alla `QWebEngineView` locale.
 
@@ -359,7 +359,7 @@ server = localhost:9092
 
 [SERENADE]
 enabled = false
-base_url = http://testenade.int.ov.ingv.it
+base_url = https://api.example.org
 endpoint = /events
 refresh = 10                   ; secondi tra un polling e l'altro
 date = after:2026-06-23T00:00:00
